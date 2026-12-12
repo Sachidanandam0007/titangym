@@ -14,8 +14,8 @@
   --p: #e8e5dd;
   --t: #efece4;
   --b: #3a5bff;
-  --l: rgba(255, 255, 255, 0.18);
-  --l-dark: rgba(13, 13, 12, 0.18);
+  --l: #ffffff2e;
+  --l-dark: rgba(13, 13, 12, 0.2);
   --warn: #f2c200;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --disp: "Archivo", Impact, "Arial Black", sans-serif;
@@ -33,10 +33,11 @@ body {
   background: var(--k);
   color: var(--t);
   font: 400 16px/1.55 var(--disp);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 body:not(.ready) { overflow: hidden; }
+main, section, footer { overflow-x: clip; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
@@ -70,7 +71,7 @@ button { font: inherit; color: inherit; }
   z-index: 100;
   background: var(--p);
   color: var(--k);
-  padding: calc(28px + env(safe-area-inset-top, 0px)) 28px calc(28px + env(safe-area-inset-bottom, 0px));
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 28px calc(24px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -82,7 +83,7 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
 }
 .ld-top b {
-  font: 900 clamp(22px, 3vw, 32px)/1 var(--disp);
+  font: 900 clamp(20px, 3vw, 32px)/1 var(--disp);
   font-stretch: 125%;
   letter-spacing: -0.02em;
   display: block;
@@ -90,17 +91,17 @@ button { font: inherit; color: inherit; }
 .ld-top span {
   display: block;
   margin-top: 8px;
-  opacity: 0.62;
+  opacity: 0.65;
 }
 .ld-bot {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
+  gap: 16px;
 }
-.ldw { opacity: 0.62; padding-bottom: 12px; }
+.ldw { opacity: 0.65; padding-bottom: 10px; }
 .ldn {
-  font: 900 clamp(96px, 24vw, 300px)/0.78 var(--disp);
+  font: 900 clamp(76px, 22vw, 290px)/0.78 var(--disp);
   font-stretch: 125%;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
@@ -124,8 +125,8 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   pointer-events: none;
   z-index: 120;
-  transform: translate(-100px, -100px) scale(0);
-  transition: opacity 0.18s ease, width 0.2s ease, height 0.2s ease;
+  transform: translate3d(-100px, -100px, 0) scale(0);
+  transition: opacity 0.18s ease;
   opacity: 0;
   will-change: transform;
 }
@@ -159,7 +160,7 @@ button { font: inherit; color: inherit; }
   right: 0;
   height: 56px;
   z-index: 80;
-  background: rgba(13, 13, 12, 0.86);
+  background: rgba(13, 13, 12, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--l);
@@ -170,7 +171,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   padding: 0 22px;
-  font: 900 16px var(--disp);
+  font: 900 15px var(--disp);
   font-stretch: 125%;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -186,7 +187,7 @@ button { font: inherit; color: inherit; }
   font: 500 11px var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s;
   white-space: nowrap;
 }
 #nv a:hover { background: rgba(255, 255, 255, 0.08); }
@@ -195,7 +196,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 20px;
+  padding: 0 18px;
   border-left: 1px solid var(--l);
   white-space: nowrap;
   color: rgba(239, 236, 228, 0.65);
@@ -205,7 +206,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 24px;
+  padding: 0 22px;
   background: var(--b);
   color: #fff;
   font: 700 11px var(--mono);
@@ -223,9 +224,11 @@ button { font: inherit; color: inherit; }
   border: 0;
   border-left: 1px solid var(--l);
   padding: 0 18px;
-  font: 500 11px var(--mono);
+  font: 700 11px var(--mono);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  min-width: 72px;
 }
 
 /* ================= 3. HERO SECTION ================= */
@@ -235,8 +238,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: 96px;
-  overflow: hidden;
+  padding-top: calc(88px + env(safe-area-inset-top, 0px));
   isolation: isolate;
 }
 .hero-media {
@@ -245,7 +247,7 @@ button { font: inherit; color: inherit; }
   z-index: -2;
   background: #141413 center/cover no-repeat;
   background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85');
-  filter: grayscale(1) contrast(1.18) brightness(0.52);
+  filter: grayscale(1) contrast(1.18) brightness(0.5);
   transform: scale(1.04);
   will-change: transform;
 }
@@ -261,20 +263,18 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(13, 13, 12, 0.92) 4%, rgba(13, 13, 12, 0.56) 52%, rgba(13, 13, 12, 0.22) 100%),
-    linear-gradient(0deg, var(--k) 0%, rgba(13, 13, 12, 0.35) 32%, transparent 62%);
+    linear-gradient(90deg, rgba(13, 13, 12, 0.92) 4%, rgba(13, 13, 12, 0.56) 54%, rgba(13, 13, 12, 0.22) 100%),
+    linear-gradient(0deg, var(--k) 0%, rgba(13, 13, 12, 0.35) 34%, transparent 64%);
   z-index: -1;
 }
-.hero-body {
-  padding-bottom: 42px;
-}
+.hero-body { padding-bottom: 40px; }
 .eyebrow {
   display: inline-block;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   color: rgba(239, 236, 228, 0.72);
 }
 .h1 {
-  font-size: clamp(50px, 10.2vw, 158px);
+  font-size: clamp(44px, 10.5vw, 154px);
   line-height: 0.88;
 }
 .h1 s {
@@ -292,81 +292,60 @@ button { font: inherit; color: inherit; }
 body.ready .h1 s i { transform: none; }
 body.ready .h1 s:nth-child(2) i { transition-delay: 0.11s; }
 body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
-.h1 .sub-line {
-  font-size: clamp(32px, 5.4vw, 84px);
-  color: rgba(239, 236, 228, 0.88);
-  margin-top: 6px;
-}
 .hp {
   max-width: 34em;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   font-size: clamp(15px, 1.3vw, 18px);
-  color: rgba(239, 236, 228, 0.8);
+  color: rgba(239, 236, 228, 0.82);
 }
 
-/* Hero 5-column bottom bar */
+/* Hero 5-column bottom stats grid */
 .hero-bar {
   border-top: 1px solid var(--l);
-  background: rgba(13, 13, 12, 0.72);
+  background: rgba(13, 13, 12, 0.76);
   backdrop-filter: blur(8px);
 }
 .hero-bar-inner {
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr) 220px;
+  grid-template-columns: repeat(5, 1fr);
 }
 .hb-cell {
-  padding: 18px 24px;
+  padding: 18px 22px;
   border-right: 1px solid var(--l);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
+.hb-cell:last-child { border-right: 0; }
 .hb-cell span { color: rgba(239, 236, 228, 0.56); }
 .hb-cell b {
   display: block;
-  font: 700 17px/1.2 var(--mono);
+  font: 700 15px/1.25 var(--mono);
   margin-top: 6px;
   color: var(--t);
 }
-.hb-cta {
-  padding: 0;
-  border-right: 0;
-}
-.hb-cta button {
-  width: 100%;
-  height: 100%;
-  min-height: 68px;
-  background: var(--b);
-  color: #fff;
-  border: 0;
-  cursor: pointer;
-  font: 700 12px var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: filter 0.2s;
-}
-.hb-cta button:hover { filter: brightness(1.12); }
 
-/* ================= 4. KINETIC MANIFESTO BAND ================= */
+/* ================= 4. KINETIC MANIFESTO ================= */
 #manifesto {
-  padding: 120px 0;
+  padding: 112px 0;
   border-top: 1px solid var(--l);
   border-bottom: 1px solid var(--l);
   background: var(--k);
-  overflow: hidden;
 }
 .mf-list {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 14px;
 }
 .mf-line {
   position: relative;
-  display: inline-block;
-  align-self: flex-start;
-  padding: 10px 18px 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   isolation: isolate;
 }
 .mf-line .sweep {
@@ -378,55 +357,60 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   z-index: -1;
   will-change: transform;
 }
-.mf-line span {
-  font-size: clamp(32px, 6.2vw, 96px);
+.mf-num {
+  flex: none;
+  opacity: 0.65;
+  font-weight: 700;
+}
+.mf-line span.d {
+  font-size: clamp(26px, 5.4vw, 76px);
   line-height: 0.96;
-  display: block;
 }
 
 /* ================= SHARED SECTION HEADERS ================= */
-.sec { padding: 112px 0; }
+.sec { padding: 108px 0; }
 .sh {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
   border-bottom: 1px solid var(--l);
-  padding-bottom: 26px;
+  padding-bottom: 24px;
   margin-bottom: 36px;
 }
-.sh h2 { font-size: clamp(40px, 7vw, 104px); }
+.sh h2 { font-size: clamp(36px, 6.8vw, 102px); }
 .sh p { max-width: 22em; margin: 0; text-align: right; opacity: 0.68; }
 
-/* ================= 5. PROGRAMMES ================= */
+/* ================= 5. STICKY PROGRAMMES ================= */
 .pcs { padding-bottom: 4vh; }
 .pc {
   position: sticky;
-  top: calc(84px + var(--i) * 20px);
-  height: min(64vh, 520px);
-  margin-bottom: 14vh;
+  top: calc(80px + var(--i) * 18px);
+  min-height: min(62vh, 500px);
+  margin-bottom: 12vh;
   background: var(--k2);
   border: 1px solid var(--l);
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
 }
 .pc .im {
-  background-color: #1c1c1a;
+  background: linear-gradient(135deg, #242422, #121211);
   background-position: center;
   background-size: cover;
   filter: grayscale(1) contrast(1.12);
   border-right: 1px solid var(--l);
   transition: filter 0.35s ease;
 }
-.pc:hover .im { filter: grayscale(0.4) contrast(1.1); }
+.pc:hover .im { filter: grayscale(0.35) contrast(1.1); }
 .pc .tx {
   padding: 32px;
   display: flex;
   flex-direction: column;
 }
 .pc h3 {
-  font-size: clamp(28px, 4vw, 56px);
+  font-size: clamp(26px, 3.8vw, 54px);
   margin: 14px 0 16px;
 }
 .pc p {
@@ -450,28 +434,26 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   text-transform: uppercase;
 }
 
-/* ================= 6. THE FLOOR ================= */
+/* ================= 6. THE FLOOR GRID ================= */
 #floor {
-  padding: 112px 0;
+  padding: 108px 0;
   border-top: 1px solid var(--l);
 }
 .floor-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.5fr;
-  gap: 48px;
+  grid-template-columns: 0.88fr 1.52fr;
+  gap: 44px;
   align-items: start;
 }
 .floor-left {
   position: sticky;
-  top: 96px;
-  min-height: 62vh;
+  top: 92px;
+  min-height: 58vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
-.floor-left h2 {
-  font-size: clamp(48px, 7.5vw, 112px);
-}
+.floor-left h2 { font-size: clamp(44px, 7.2vw, 110px); }
 .floor-left .fl-sub {
   margin: 18px 0 0;
   font-size: 18px;
@@ -479,40 +461,40 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   max-width: 18em;
 }
 .floor-left .fl-foot {
-  margin-top: 40px;
+  margin-top: 36px;
   padding-top: 16px;
   border-top: 1px solid var(--l);
-  opacity: 0.6;
+  opacity: 0.62;
 }
 .floor-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 .fcard {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--l);
-  background: var(--k2);
+  background: linear-gradient(135deg, #222220, #121211);
 }
 .fcard-img {
   position: absolute;
   inset: 0;
   background-position: center;
   background-size: cover;
-  filter: grayscale(1) contrast(1.15) brightness(0.75);
+  filter: grayscale(1) contrast(1.15) brightness(0.76);
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
 }
 .fcard:hover .fcard-img {
   transform: scale(1.07);
-  filter: grayscale(0.3) contrast(1.1) brightness(0.85);
+  filter: grayscale(0.25) contrast(1.1) brightness(0.86);
 }
 .fcard::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(13, 13, 12, 0.85) 0%, transparent 55%);
+  background: linear-gradient(0deg, rgba(13, 13, 12, 0.86) 0%, transparent 58%);
   pointer-events: none;
 }
 .fcard-label {
@@ -531,7 +513,7 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 
 /* ================= 7. SIGNATURE LOAD THE BAR (CANVAS) ================= */
 #bar {
-  height: 550vh;
+  height: 420vh;
   position: relative;
   border-top: 1px solid var(--l);
 }
@@ -540,44 +522,42 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 62%, #292723 0%, #141413 52%, var(--k) 85%);
+  background: radial-gradient(ellipse at 50% 62%, #292723 0%, #141413 54%, var(--k) 88%);
 }
-.bh {
+.bar-hud {
   position: absolute;
+  top: calc(74px + env(safe-area-inset-top, 0px));
   left: 28px;
-  top: calc(86px + env(safe-area-inset-top, 0px));
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
   z-index: 5;
   pointer-events: none;
 }
 .bh span { opacity: 0.65; }
 .bh h2 {
-  font-size: clamp(40px, 6.8vw, 96px);
-  margin-top: 10px;
+  font-size: clamp(34px, 6.2vw, 92px);
+  margin-top: 8px;
 }
-.wt {
-  position: absolute;
-  right: 28px;
-  top: calc(82px + env(safe-area-inset-top, 0px));
-  text-align: right;
-  z-index: 5;
-  pointer-events: none;
-}
+.wt { text-align: right; }
 .wt b {
   display: inline-block;
-  font: 900 clamp(56px, 9.5vw, 146px)/0.85 var(--disp);
+  font: 900 clamp(48px, 8.8vw, 136px)/0.84 var(--disp);
   font-stretch: 125%;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }
 .wt span {
-  font: 900 clamp(18px, 2.4vw, 34px) var(--disp);
-  margin-left: 8px;
+  font: 900 clamp(16px, 2.2vw, 32px) var(--disp);
+  margin-left: 6px;
   color: var(--b);
 }
 .wt small {
   display: block;
-  margin-top: 10px;
-  opacity: 0.72;
+  margin-top: 8px;
+  opacity: 0.76;
 }
 #barCanvas {
   position: absolute;
@@ -590,11 +570,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   position: absolute;
   left: 28px;
   right: 28px;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   z-index: 5;
   pointer-events: none;
 }
@@ -613,31 +593,44 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 /* ================= 8. COACHES ================= */
 #coaches { border-top: 1px solid var(--l); }
 .cr {
+  border-bottom: 1px solid var(--l);
+  transition: background 0.24s ease, color 0.24s ease;
+  cursor: pointer;
+}
+.cr-main {
   display: grid;
   grid-template-columns: 1.5fr 1.1fr 1fr;
   align-items: center;
   gap: 20px;
-  padding: 28px 16px;
-  margin: 0 -16px;
-  border-bottom: 1px solid var(--l);
-  transition: background 0.24s ease, color 0.24s ease, padding-left 0.24s ease;
-  cursor: pointer;
+  padding: 26px 16px;
+  transition: padding-left 0.24s ease;
 }
-.cr:hover {
+.cr:hover, .cr.open {
   background: var(--p);
   color: var(--k);
-  padding-left: 28px;
 }
-.cr h3 { font-size: clamp(28px, 4.4vw, 64px); }
-.cr p { margin: 0; opacity: 0.72; transition: opacity 0.2s; }
-.cr:hover p { opacity: 0.9; }
-.cr img {
-  display: none;
+.cr:hover .cr-main { padding-left: 28px; }
+.cr h3 { font-size: clamp(26px, 4.2vw, 60px); }
+.cr p { margin: 0; opacity: 0.74; }
+.cr:hover p, .cr.open p { opacity: 0.92; }
+.cr-inline {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cr-inline > div { overflow: hidden; }
+.cr.open .cr-inline { grid-template-rows: 1fr; }
+.cr-inline img {
   width: 100%;
-  height: 200px;
+  height: 240px;
   object-fit: cover;
   filter: grayscale(1) contrast(1.1);
-  border: 1px solid var(--l);
+  border-top: 1px solid var(--l-dark);
+}
+.cr-tap-hint {
+  display: none;
+  margin-top: 8px;
+  opacity: 0.6;
 }
 
 /* ================= 9. PLANS (PAPER) ================= */
@@ -654,10 +647,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 }
 .pr, .ad {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 32px 1fr auto;
   align-items: center;
-  gap: 16px;
-  padding: 24px 14px;
+  gap: 14px;
+  padding: 22px 14px;
+  min-height: 76px;
   border-bottom: 1px solid var(--l-dark);
   cursor: pointer;
   transition: background 0.2s, padding 0.2s;
@@ -671,7 +665,6 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   border: 2px solid var(--k);
   display: grid;
   place-items: center;
-  background: transparent;
 }
 .pr input:checked + .bx::after,
 .ad input:checked + .bx::after {
@@ -682,11 +675,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 }
 .pr:has(input:checked) {
   background: rgba(13, 13, 12, 0.08);
-  padding-left: 20px;
+  padding-left: 18px;
 }
 .pr b {
   display: block;
-  font: 900 clamp(20px, 2.6vw, 32px)/1 var(--disp);
+  font: 900 clamp(18px, 2.4vw, 30px)/1.05 var(--disp);
   font-stretch: 125%;
   text-transform: uppercase;
 }
@@ -694,11 +687,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   display: block;
   font: 500 11px var(--mono);
   text-transform: uppercase;
-  opacity: 0.62;
-  margin-top: 6px;
+  opacity: 0.64;
+  margin-top: 5px;
 }
 .pr em, .ad em {
-  font: 900 clamp(22px, 3vw, 36px)/1 var(--disp);
+  font: 900 clamp(20px, 2.8vw, 34px)/1 var(--disp);
   font-style: normal;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -707,42 +700,43 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 
 .sm {
   position: sticky;
-  top: 84px;
+  top: 80px;
   background: var(--k);
   color: var(--t);
-  padding: 30px;
+  padding: 28px;
   border: 1px solid var(--l);
 }
 .sm h3 {
-  font-size: clamp(22px, 2.6vw, 32px);
-  margin: 8px 0 20px;
-  padding-bottom: 18px;
+  font-size: clamp(22px, 2.5vw, 30px);
+  margin: 8px 0 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--l);
 }
 .sm .tot {
-  font: 900 clamp(42px, 5vw, 66px)/1 var(--disp);
+  font: 900 clamp(40px, 4.8vw, 64px)/1 var(--disp);
   font-stretch: 125%;
   margin: 10px 0 8px;
   font-variant-numeric: tabular-nums;
 }
 .sm ul {
   list-style: none;
-  margin: 20px 0 26px;
+  margin: 18px 0 24px;
   padding: 0;
-  opacity: 0.82;
+  opacity: 0.84;
   font-size: 14px;
 }
 .sm li {
-  padding: 6px 0;
+  padding: 7px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .bb {
   display: block;
   width: 100%;
+  min-height: 48px;
   background: var(--b);
   color: #fff;
   border: 0;
-  padding: 17px 16px;
+  padding: 15px 16px;
   font: 700 12px var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -752,24 +746,24 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 }
 .bb:hover { filter: brightness(1.12); }
 
-/* ================= 10. TIMETABLE ================= */
+/* ================= 10. INTERACTIVE TIMETABLE ================= */
 .tt-grid {
   display: grid;
   grid-template-columns: 2.15fr 1fr;
-  gap: 32px;
+  gap: 28px;
   align-items: start;
 }
 .tw {
-  overflow-x: auto;
   border: 1px solid var(--l);
   background: rgba(255, 255, 255, 0.02);
+  overflow-x: auto;
 }
 .tg {
   display: grid;
-  grid-template-columns: 68px repeat(7, minmax(102px, 1fr));
+  grid-template-columns: 64px repeat(7, minmax(96px, 1fr));
   gap: 6px;
   padding: 12px;
-  min-width: 780px;
+  min-width: 760px;
 }
 .tg b {
   font: 500 11px var(--mono);
@@ -779,11 +773,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   align-self: center;
 }
 .tg i {
-  min-height: 76px;
+  min-height: 74px;
   background: rgba(255, 255, 255, 0.03);
 }
 .tile {
-  min-height: 76px;
+  min-height: 74px;
   text-align: left;
   background: var(--k2);
   border: 1px solid var(--l);
@@ -812,49 +806,106 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 .tile.lo span { color: var(--warn); opacity: 1; }
 .tile[aria-pressed="true"] span { color: #fff; }
 
+/* Mobile Day Tabs & List */
+.tt-mobile { display: none; }
+.day-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.day-tab {
+  min-height: 44px;
+  background: var(--k2);
+  border: 1px solid var(--l);
+  font: 700 11px var(--mono);
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 2px;
+  transition: background 0.18s, border-color 0.18s;
+}
+.day-tab[aria-selected="true"] {
+  background: var(--b);
+  border-color: var(--b);
+  color: #fff;
+}
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m-tile {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--k2);
+  border: 1px solid var(--l);
+  text-align: left;
+  cursor: pointer;
+}
+.m-tile[aria-pressed="true"] {
+  background: var(--b);
+  border-color: var(--b);
+}
+.m-tile-left { display: flex; flex-direction: column; gap: 4px; }
+.m-tile strong {
+  font: 900 14px/1.1 var(--disp);
+  font-stretch: 125%;
+  text-transform: uppercase;
+}
+.m-tile .m-time { opacity: 0.65; }
+.m-tile.lo .m-spots { color: var(--warn); }
+.m-tile[aria-pressed="true"] .m-spots,
+.m-tile[aria-pressed="true"] .m-time { color: #fff; opacity: 1; }
+
 .tp {
   background: var(--p);
   color: var(--k);
-  padding: 28px;
-  min-height: 340px;
+  padding: 26px;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
 }
 .tp h3 {
-  font-size: clamp(28px, 3.5vw, 46px);
+  font-size: clamp(26px, 3.4vw, 44px);
   margin: 12px 0 14px;
 }
 .tp .tp-coach {
   padding: 10px 0;
   border-top: 1px solid var(--l-dark);
   border-bottom: 1px solid var(--l-dark);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
-.tp p { margin: 0 0 24px; opacity: 0.8; }
+.tp p { margin: 0 0 22px; opacity: 0.82; }
 .tp .bb { margin-top: auto; }
 
 /* ================= 11. ELECTRIC BLUE CTA BANNER ================= */
 #cta-band {
   background: var(--b);
   color: #fff;
-  padding: 110px 0;
+  padding: 104px 0;
 }
 .cta-inner {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 32px;
+  gap: 28px;
   flex-wrap: wrap;
 }
 .cta-inner h2 {
-  font-size: clamp(52px, 10vw, 152px);
+  font-size: clamp(46px, 9.5vw, 148px);
   line-height: 0.86;
 }
 .cta-btn {
   background: var(--p);
   color: var(--k);
   border: 0;
-  padding: 22px 36px;
+  min-height: 56px;
+  padding: 18px 34px;
   font: 700 13px var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -862,27 +913,24 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   transition: transform 0.2s, background 0.2s;
   white-space: nowrap;
 }
-.cta-btn:hover {
-  background: #fff;
-  transform: translateY(-2px);
-}
+.cta-btn:hover { background: #fff; transform: translateY(-2px); }
 
 /* ================= 12. FOOTER + PHYSICS PLATES ================= */
 #visit {
-  padding: 96px 0 0;
+  padding: 92px 0 0;
   border-top: 1px solid var(--l);
   background: var(--k);
 }
 .foot-top {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.3fr 1.1fr;
+  gap: 44px;
   align-items: end;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 .big-mark {
-  font-size: clamp(64px, 11vw, 176px);
-  line-height: 0.84;
+  font-size: clamp(68px, 13vw, 200px);
+  line-height: 0.82;
 }
 .fc {
   display: grid;
@@ -890,7 +938,7 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
   gap: 24px;
 }
 .fc h4 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   opacity: 0.5;
   font-weight: 500;
 }
@@ -911,14 +959,15 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 #pc {
   display: block;
   width: 100%;
-  height: clamp(260px, 34vw, 390px);
+  height: clamp(240px, 34vw, 380px);
   cursor: pointer;
+  touch-action: manipulation;
 }
 .pile-hint {
   position: absolute;
   right: 16px;
   top: 12px;
-  opacity: 0.45;
+  opacity: 0.48;
   pointer-events: none;
 }
 .fb {
@@ -932,10 +981,11 @@ body.ready .h1 s:nth-child(3) i { transition-delay: 0.22s; }
 }
 .fb > span { opacity: 0.55; }
 .upload-trigger {
+  min-height: 44px;
   background: transparent;
   border: 1px solid var(--l);
-  color: rgba(239, 236, 228, 0.72);
-  padding: 8px 14px;
+  color: rgba(239, 236, 228, 0.8);
+  padding: 10px 16px;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
@@ -950,25 +1000,22 @@ dialog {
   border: 1px solid var(--l);
   background: var(--k2);
   color: var(--t);
-  padding: 30px;
+  padding: 26px;
   width: min(480px, 92vw);
-  max-height: 88vh;
+  max-height: 88svh;
   overflow-y: auto;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78);
 }
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.76);
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(4px);
 }
-dialog h3 {
-  font-size: 28px;
-  margin: 8px 0 18px;
-}
+dialog h3 { font-size: 26px; margin: 8px 0 16px; }
 dialog label {
   display: block;
   font: 500 11px var(--mono);
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.72;
   margin-top: 12px;
 }
 dialog input[type="text"],
@@ -981,14 +1028,15 @@ dialog input[type="file"] {
   background: var(--k);
   border: 1px solid var(--l);
   color: var(--t);
-  font: 400 14px var(--mono);
+  font: 400 16px var(--mono); /* 16px prevents iOS auto-zoom */
 }
 .dr {
   display: flex;
   gap: 10px;
   margin-top: 16px;
+  flex-wrap: wrap;
 }
-.dr .bb { flex: 1; }
+.dr .bb { flex: 1 1 140px; }
 .dr .bb.o {
   background: none;
   box-shadow: inset 0 0 0 1px var(--l);
@@ -997,11 +1045,13 @@ dialog input[type="file"] {
   float: right;
   background: none;
   border: 0;
-  font-size: 26px;
+  font-size: 28px;
+  min-width: 44px;
+  min-height: 44px;
   cursor: pointer;
   line-height: 1;
   color: var(--t);
-  opacity: 0.7;
+  opacity: 0.75;
 }
 .x:hover { opacity: 1; }
 .confirm-msg {
@@ -1012,30 +1062,17 @@ dialog input[type="file"] {
   display: none;
 }
 .confirm-msg.show { display: block; }
-
-.up-grid {
-  display: grid;
-  gap: 10px;
-  margin-top: 12px;
-}
-.up-row {
-  padding: 10px 12px;
-  background: var(--k);
-  border: 1px solid var(--l);
-}
+.up-grid { display: grid; gap: 10px; margin-top: 12px; }
+.up-row { padding: 10px 12px; background: var(--k); border: 1px solid var(--l); }
 .up-row label { margin-top: 0; }
-.up-row input[type="file"] {
-  margin: 6px 0 0;
-  padding: 8px;
-  font-size: 12px;
-}
+.up-row input[type="file"] { margin: 6px 0 0; padding: 8px; font-size: 13px; }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 980px) {
-  .wrap { padding: 0 18px; }
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+@media (max-width: 960px) {
+  .wrap { padding: 0 20px; }
   #nv, .ref { display: none; }
   #mb { display: block; margin-left: auto; }
-  .lg { padding: 0 14px; }
+  .lg { padding: 0 16px; }
   .bt { padding: 0 16px; }
   body.menu { overflow: hidden; }
   body.menu #nv {
@@ -1045,49 +1082,106 @@ dialog input[type="file"] {
     background: var(--k);
     flex-direction: column;
     z-index: 79;
+    overflow-y: auto;
   }
   body.menu #nv a {
-    padding: 24px 20px;
-    font-size: 14px;
+    padding: 22px 24px;
+    font-size: 15px;
     border-right: 0;
     border-bottom: 1px solid var(--l);
   }
-  .hero-bar-inner { grid-template-columns: 1fr 1fr; }
-  .hb-cell { padding: 14px 16px; border-bottom: 1px solid var(--l); }
-  .hb-cta { grid-column: 1 / -1; }
-  .sec, #floor, #manifesto, #cta-band { padding: 76px 0; }
-  .sh { flex-direction: column; align-items: flex-start; }
+  .floor-grid, .g2, .foot-top { grid-template-columns: 1fr; }
+  .floor-left { position: static; min-height: auto; }
+  .sm { position: static; }
+}
+
+@media (max-width: 860px) {
+  .sec, #floor, #manifesto, #cta-band { padding: 72px 0; }
+  .sh { flex-direction: column; align-items: flex-start; gap: 12px; }
   .sh p { text-align: left; }
+
+  /* Sticky Programme Cards on Mobile */
   .pc {
     grid-template-columns: 1fr;
-    grid-template-rows: 40% 1fr;
-    height: 74vh;
-    top: calc(74px + var(--i) * 12px);
+    grid-template-rows: 220px auto;
+    min-height: 0;
+    top: calc(68px + var(--i) * 10px);
+    margin-bottom: 8vh;
   }
   .pc .im { border-right: 0; border-bottom: 1px solid var(--l); }
   .pc .tx { padding: 20px; }
-  .floor-grid { grid-template-columns: 1fr; gap: 32px; }
-  .floor-left { position: static; min-height: auto; }
-  .floor-cards { grid-template-columns: 1fr; }
-  .bh { left: 18px; top: 74px; }
-  .wt { right: 18px; top: 170px; }
-  .wt b { font-size: 60px; }
-  .bar-footer { left: 18px; right: 18px; }
-  .cr {
+  .pc h3 { margin: 10px 0 10px; }
+  .pc dl { margin-top: 18px; padding-top: 14px; }
+
+  /* Coaches Mobile Tap-to-Expand */
+  .cr-main {
     grid-template-columns: 1fr;
     gap: 8px;
-    margin: 0;
-    padding: 22px 12px;
+    padding: 20px 14px;
   }
-  .cr img { display: block; margin-top: 10px; }
-  .cr:hover { padding-left: 12px; }
+  .cr:hover .cr-main { padding-left: 14px; }
+  .cr-tap-hint { display: block; }
   #pk { display: none !important; }
-  .g2, .tt-grid, .foot-top { grid-template-columns: 1fr; }
-  .sm { position: static; }
+
+  /* Mobile Timetable Day Tabs */
+  .tt-grid { grid-template-columns: 1fr; gap: 18px; }
+  .tw { display: none; }
+  .tt-mobile { display: block; }
+  .tp { min-height: auto; padding: 22px; }
+}
+
+@media (max-width: 768px) {
+  .h1 { font-size: clamp(44px, 13vw, 120px); }
+  .hero-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .hb-cell {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--l);
+  }
+  .hb-cell:nth-child(2n) { border-right: 0; }
+  .hb-cell:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .mf-line { padding: 12px 12px; gap: 12px; }
+  .mf-line span.d { font-size: clamp(24px, 7.2vw, 56px); }
   .fc { grid-template-columns: 1fr 1fr; }
 }
-@media (hover: none) {
-  #cu { display: none !important; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  #bar { height: 320vh; }
+  .bar-hud {
+    top: calc(68px + env(safe-area-inset-top, 0px));
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bh h2 { font-size: clamp(30px, 9vw, 48px); margin-top: 4px; }
+  .wt {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .wt b { font-size: clamp(42px, 13vw, 64px); }
+  .wt small { margin-top: 0; width: 100%; }
+  .bar-footer { left: 16px; right: 16px; }
+  .pr, .ad { padding: 18px 10px; gap: 10px; }
+  .cta-btn { width: 100%; }
+}
+
+@media (max-width: 520px) {
+  .floor-cards { grid-template-columns: 1fr; }
+  .fc { grid-template-columns: 1fr; }
+  .fb { flex-direction: column; align-items: flex-start; }
+  .upload-trigger { width: 100%; text-align: center; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #cu, #pk { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -1101,7 +1195,7 @@ dialog input[type="file"] {
 <div id="ld" aria-label="Loading Titan Fitness">
   <div class="ld-top">
     <b>TITAN FITNESS</b>
-    <span class="m">STRENGTH GYM · LOAD THE BAR · MADURAI</span>
+    <span class="m">STRENGTH GYM · NARIMEDU, MADURAI</span>
   </div>
   <div class="ld-bot">
     <div class="ldw m">WARMING UP</div>
@@ -1109,7 +1203,7 @@ dialog input[type="file"] {
   </div>
 </div>
 
-<!-- CUSTOM CURSOR & COACH PREVIEW -->
+<!-- CUSTOM CURSOR & COACH PREVIEW (DESKTOP ONLY) -->
 <div id="cu" aria-hidden="true"></div>
 <div id="pk" aria-hidden="true"></div>
 
@@ -1119,7 +1213,6 @@ dialog input[type="file"] {
   <nav id="nv" aria-label="Main navigation">
     <a href="#programmes">Programmes</a>
     <a href="#floor">Floor</a>
-    <a href="#bar">The Bar</a>
     <a href="#coaches">Coaches</a>
     <a href="#plans">Plans</a>
     <a href="#timetable">Timetable</a>
@@ -1138,37 +1231,37 @@ dialog input[type="file"] {
     <div class="wrap hero-body">
       <span class="eyebrow m">TITAN FITNESS · NARIMEDU, MADURAI · MATRIX EQUIPPED</span>
       <h1 class="d h1">
-        <s><i>LIFT</i></s>
-        <s><i>HEAVY.</i></s>
-        <s class="sub-line"><i>REST. REPEAT.</i></s>
+        <s><i>LIFT HEAVY.</i></s>
+        <s><i>REST.</i></s>
+        <s><i>REPEAT.</i></s>
       </h1>
-      <p class="hp">A strength and fitness destination on PT Rajan Road, Narimedu, Madurai. World-class Matrix equipment, honest iron, and coaches who spot you.</p>
+      <p class="hp">27, 28 PT Rajan Rd, Narimedu, Madurai. World-class Matrix strength iron, steam &amp; lockers, and coaches who watch every rep.</p>
     </div>
     <div class="hero-bar">
       <div class="hero-bar-inner">
-        <div class="hb-cell"><span class="m">FLOOR</span><b>5,000+ SQ FT</b></div>
-        <div class="hb-cell"><span class="m">EQUIPMENT</span><b>MATRIX PRO</b></div>
-        <div class="hb-cell"><span class="m">RATING</span><b>5.0 ★ (86)</b></div>
-        <div class="hb-cell"><span class="m">HOURS</span><b>06:00–22:00</b></div>
-        <div class="hb-cell hb-cta">
-          <button data-join="Free Trial Pass" data-cur="JOIN">BOOK A TRIAL</button>
-        </div>
+        <div class="hb-cell"><span class="m">FLOOR</span><b>MATRIX IRON</b></div>
+        <div class="hb-cell"><span class="m">RATING</span><b>5.0 ★ GOOGLE</b></div>
+        <div class="hb-cell"><span class="m">RECOVERY</span><b>STEAM &amp; LOCKERS</b></div>
+        <div class="hb-cell"><span class="m">HOURS</span><b>05:30 – 21:30</b></div>
+        <div class="hb-cell"><span class="m">VISIT</span><b>NARIMEDU</b></div>
       </div>
     </div>
   </section>
 
-  <!-- 4. KINETIC SCROLL-SWEEP MANIFESTO BAND -->
+  <!-- 4. KINETIC MANIFESTO -->
   <section id="manifesto" data-l="ETHOS">
     <div class="wrap">
       <div class="mf-list" id="mfList">
-        <div class="mf-line"><div class="sweep"></div><span class="d">CHALK IS FREE.</span></div>
-        <div class="mf-line"><div class="sweep"></div><span class="d">RE-RACK YOUR WEIGHTS.</span></div>
-        <div class="mf-line"><div class="sweep"></div><span class="d">NO MIRRORS ON THE PLATFORM.</span></div>
+        <div class="mf-line"><div class="sweep"></div><span class="mf-num m">01</span><span class="d">CHALK ON YOUR HANDS.</span></div>
+        <div class="mf-line"><div class="sweep"></div><span class="mf-num m">02</span><span class="d">MATRIX IRON &amp; REAL WEIGHT.</span></div>
+        <div class="mf-line"><div class="sweep"></div><span class="mf-num m">03</span><span class="d">NO MIRRORS ON THE PLATFORM.</span></div>
+        <div class="mf-line"><div class="sweep"></div><span class="mf-num m">04</span><span class="d">COACHES WATCH EVERY REP.</span></div>
+        <div class="mf-line"><div class="sweep"></div><span class="mf-num m">05</span><span class="d">BUILT FOR REAL STRENGTH.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 5. PROGRAMMES SECTION -->
+  <!-- 5. STICKY STACKING PROGRAMMES -->
   <section class="sec" id="programmes" data-l="PROGRAMMES">
     <div class="wrap">
       <div class="sh">
@@ -1176,28 +1269,28 @@ dialog input[type="file"] {
         <p class="m">INCLUDED IN EVERY MONTHLY PLAN AND UP</p>
       </div>
       <div class="pcs">
-        <article class="pc" style="--i:0" data-cur="OPEN" data-join="Strength Programme">
-          <div class="im" data-slot="prog1" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80')"></div>
+        <article class="pc" style="--i:0" data-cur="OPEN" data-join="Hypertrophy Programme">
+          <div class="im" data-slot="prog1" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80')"></div>
           <div class="tx">
             <span class="m">PROGRAMME 01 / 04</span>
-            <h3 class="d">STRENGTH</h3>
-            <p>Compound lifts, squat racks, Matrix pro machines, and progressive overload built to move serious iron safely.</p>
+            <h3 class="d">HYPERTROPHY</h3>
+            <p>Matrix plate-loaded machines, cable stacks, and structured volume programmed to pack on dense, lasting muscle.</p>
             <dl class="m">
-              <div><dt>SESSIONS</dt><dd>3–4 / WEEK</dd></div>
-              <div><dt>BEST FOR</dt><dd>RAW STRENGTH</dd></div>
+              <div><dt>SESSIONS</dt><dd>4–5 / WEEK</dd></div>
+              <div><dt>BEST FOR</dt><dd>SIZE &amp; SHAPE</dd></div>
             </dl>
           </div>
         </article>
 
-        <article class="pc" style="--i:1" data-cur="OPEN" data-join="Hypertrophy Programme">
-          <div class="im" data-slot="prog2" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=80')"></div>
+        <article class="pc" style="--i:1" data-cur="OPEN" data-join="Strength & Power Programme">
+          <div class="im" data-slot="prog2" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80')"></div>
           <div class="tx">
             <span class="m">PROGRAMME 02 / 04</span>
-            <h3 class="d">HYPERTROPHY</h3>
-            <p>Cable stacks, plate-loaded machines, and structured volume programmed to put lean muscle on and keep it there.</p>
+            <h3 class="d">STRENGTH &amp; POWER</h3>
+            <p>Squat, bench, and deadlift cycles on dedicated platforms with calibrated plates and honest spotting.</p>
             <dl class="m">
-              <div><dt>SESSIONS</dt><dd>4–5 / WEEK</dd></div>
-              <div><dt>BEST FOR</dt><dd>SIZE &amp; SHAPE</dd></div>
+              <div><dt>SESSIONS</dt><dd>3–4 / WEEK</dd></div>
+              <div><dt>BEST FOR</dt><dd>RAW STRENGTH</dd></div>
             </dl>
           </div>
         </article>
@@ -1215,12 +1308,12 @@ dialog input[type="file"] {
           </div>
         </article>
 
-        <article class="pc" style="--i:3" data-cur="OPEN" data-join="Personal Training">
+        <article class="pc" style="--i:3" data-cur="OPEN" data-join="Personal & Nutrition Coaching">
           <div class="im" data-slot="prog4" style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1200&q=80')"></div>
           <div class="tx">
             <span class="m">PROGRAMME 04 / 04</span>
-            <h3 class="d">PERSONAL TRAINING</h3>
-            <p>1-on-1 coaching, real-time form correction, and custom nutrition guidance tailored to your physique goals.</p>
+            <h3 class="d">PERSONAL &amp; NUTRITION</h3>
+            <p>1-on-1 floor coaching, real-time form correction, and practical South Indian macro &amp; diet alignment.</p>
             <dl class="m">
               <div><dt>SESSIONS</dt><dd>CUSTOM</dd></div>
               <div><dt>BEST FOR</dt><dd>TRANSFORMATIONS</dd></div>
@@ -1231,7 +1324,7 @@ dialog input[type="file"] {
     </div>
   </section>
 
-  <!-- 6. THE FLOOR SECTION -->
+  <!-- 6. THE FLOOR GRID -->
   <section id="floor" data-l="THE FLOOR">
     <div class="wrap">
       <div class="floor-grid">
@@ -1240,52 +1333,54 @@ dialog input[type="file"] {
             <h2 class="d">THE<br>FLOOR.</h2>
             <p class="fl-sub">Built for lifting, not for selfies.</p>
           </div>
-          <div class="fl-foot m">OPEN 06:00–22:00 · 7 DAYS · PT RAJAN RD</div>
+          <div class="fl-foot m">MON–SAT 05:30–21:30 · SUN 07:00–12:00</div>
         </div>
         <div class="floor-cards">
           <div class="fcard" data-cur="VIEW">
-            <div class="fcard-img" data-slot="fl1" style="background-image:url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>MATRIX ZONE</b><span>01</span></div>
+            <div class="fcard-img" data-slot="fl1" style="background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="fcard-label m"><b>PLATFORMS</b><span>01</span></div>
           </div>
           <div class="fcard" data-cur="VIEW">
-            <div class="fcard-img" data-slot="fl2" style="background-image:url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>FREE WEIGHTS</b><span>02</span></div>
+            <div class="fcard-img" data-slot="fl2" style="background-image:url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="fcard-label m"><b>MATRIX STRENGTH</b><span>02</span></div>
           </div>
           <div class="fcard" data-cur="VIEW">
-            <div class="fcard-img" data-slot="fl3" style="background-image:url('https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>PLATFORMS</b><span>03</span></div>
+            <div class="fcard-img" data-slot="fl3" style="background-image:url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="fcard-label m"><b>FREE WEIGHTS</b><span>03</span></div>
           </div>
           <div class="fcard" data-cur="VIEW">
-            <div class="fcard-img" data-slot="fl4" style="background-image:url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>CABLE ARENA</b><span>04</span></div>
+            <div class="fcard-img" data-slot="fl4" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="fcard-label m"><b>CARDIO ZONE</b><span>04</span></div>
           </div>
           <div class="fcard" data-cur="VIEW">
-            <div class="fcard-img" data-slot="fl5" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>CONDITIONING</b><span>05</span></div>
+            <div class="fcard-img" data-slot="fl5" style="background-image:url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="fcard-label m"><b>STEAM &amp; RECOVERY</b><span>05</span></div>
           </div>
           <div class="fcard" data-cur="VIEW">
             <div class="fcard-img" data-slot="fl6" style="background-image:url('https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=900&q=80')"></div>
-            <div class="fcard-label m"><b>PERSONAL TRAINING</b><span>06</span></div>
+            <div class="fcard-label m"><b>LOCKERS &amp; SHOWERS</b><span>06</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. SIGNATURE LOAD THE BAR (HIGH-PRECISION CANVAS) -->
+  <!-- 7. SIGNATURE LOAD THE BAR (CANVAS) -->
   <section id="bar" data-l="LOAD THE BAR">
     <div class="bst">
-      <div class="bh">
-        <span class="m">THE SIGNATURE · SCROLL TO LOAD</span>
-        <h2 class="d">LOAD<br>THE BAR.</h2>
-      </div>
-      <div class="wt">
-        <b id="kg">020</b><span>KG</span>
-        <small class="m" id="kn">BAR ONLY</small>
+      <div class="bar-hud">
+        <div class="bh">
+          <span class="m">THE SIGNATURE · SCROLL TO LOAD</span>
+          <h2 class="d">LOAD<br>THE BAR.</h2>
+        </div>
+        <div class="wt">
+          <b id="kg">020</b><span>KG</span>
+          <small class="m" id="kn">BAR ONLY</small>
+        </div>
       </div>
       <canvas id="barCanvas" aria-label="Interactive Olympic barbell loading animation"></canvas>
       <div class="bar-footer">
-        <div class="m" style="opacity:0.65">KEEP SCROLLING TO ADD PLATES</div>
+        <div class="m" style="opacity:0.65">SCROLL TO ADD PLATES</div>
         <div class="bar-prog-track"><div class="bar-prog-fill" id="barProg"></div></div>
       </div>
     </div>
@@ -1298,34 +1393,45 @@ dialog input[type="file"] {
         <h2 class="d">COACHES.<br>NO EGO.</h2>
         <p class="m">NARIMEDU FLOOR TEAM</p>
       </div>
-      <div class="cr" data-cur="VIEW" data-slot="c1" data-img="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80">
-        <h3 class="d">PRIYA</h3>
-        <p class="m">PERSONAL TRAINING &amp;<br>WOMEN'S STRENGTH</p>
-        <p class="m">1-ON-1 COACHING ·<br>TRANSFORMATIONS</p>
-        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80" alt="Coach Priya">
+      <div class="cr" data-cur="VIEW" data-slot="c1" data-img="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80">
+        <div class="cr-main">
+          <h3 class="d">HEAD STRENGTH COACH</h3>
+          <p class="m">POWERLIFTING · BARBELL MECHANICS<br>DL 260KG · SQ 220KG</p>
+          <p class="m">PLATFORM SPOTTING &amp; CYCLES<span class="cr-tap-hint">TAP FOR PORTRAIT +</span></p>
+        </div>
+        <div class="cr-inline"><div><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80" alt="Head Strength Coach"></div></div>
       </div>
-      <div class="cr" data-cur="VIEW" data-slot="c2" data-img="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80">
-        <h3 class="d">ARJUN</h3>
-        <p class="m">HEAD OF STRENGTH</p>
-        <p class="m">POWERLIFTING ·<br>BARBELL MECHANICS</p>
-        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80" alt="Coach Arjun">
+
+      <div class="cr" data-cur="VIEW" data-slot="c2" data-img="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=700&q=80">
+        <div class="cr-main">
+          <h3 class="d">HYPERTROPHY &amp; NUTRITION</h3>
+          <p class="m">BODYBUILDING · MATRIX SPLIT<br>MACRO &amp; DIET ALIGNMENT</p>
+          <p class="m">1-ON-1 TRANSFORMATIONS<span class="cr-tap-hint">TAP FOR PORTRAIT +</span></p>
+        </div>
+        <div class="cr-inline"><div><img src="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=700&q=80" alt="Hypertrophy and Nutrition Coach"></div></div>
       </div>
-      <div class="cr" data-cur="VIEW" data-slot="c3" data-img="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=700&q=80">
-        <h3 class="d">KARTHIK</h3>
-        <p class="m">HYPERTROPHY COACH</p>
-        <p class="m">BODYBUILDING ·<br>MATRIX PROGRAMMING</p>
-        <img src="https://images.unsplash.com/photo-1583454155184-870a1f63aebc?auto=format&fit=crop&w=700&q=80" alt="Coach Karthik">
+
+      <div class="cr" data-cur="VIEW" data-slot="c3" data-img="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80">
+        <div class="cr-main">
+          <h3 class="d">CONDITIONING COACH</h3>
+          <p class="m">METABOLIC INTERVALS · FAT LOSS<br>WOMEN'S STRENGTH LEAD</p>
+          <p class="m">STAMINA &amp; ATHLETIC ENGINE<span class="cr-tap-hint">TAP FOR PORTRAIT +</span></p>
+        </div>
+        <div class="cr-inline"><div><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=700&q=80" alt="Conditioning Coach"></div></div>
       </div>
+
       <div class="cr" data-cur="VIEW" data-slot="c4" data-img="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=700&q=80">
-        <h3 class="d">VIKRAM</h3>
-        <p class="m">CONDITIONING &amp; NUTRITION</p>
-        <p class="m">FAT LOSS ·<br>DIET ALIGNMENT</p>
-        <img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=700&q=80" alt="Coach Vikram">
+        <div class="cr-main">
+          <h3 class="d">MOBILITY &amp; REHAB GUIDE</h3>
+          <p class="m">JOINT HEALTH · FORM BASICS<br>FIRST-WEEK ORIENTATION</p>
+          <p class="m">INJURY-FREE PROGRESSION<span class="cr-tap-hint">TAP FOR PORTRAIT +</span></p>
+        </div>
+        <div class="cr-inline"><div><img src="https://images.unsplash.com/photo-1534367610401-9f5ed68180aa?auto=format&fit=crop&w=700&q=80" alt="Mobility and Rehab Guide"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 9. MEMBERSHIP PLANS SECTION -->
+  <!-- 9. MEMBERSHIP PLANS CALCULATOR -->
   <section class="sec" id="plans" data-l="PLANS">
     <div class="wrap">
       <div class="sh">
@@ -1338,28 +1444,35 @@ dialog input[type="file"] {
           <span class="m" style="opacity:0.6">YOUR PLAN</span>
           <h3 class="d" id="sn">MONTHLY</h3>
           <span class="m" style="opacity:0.6">TOTAL TODAY</span>
-          <div class="tot" id="st">₹2,000</div>
+          <div class="tot" id="st">₹1,800</div>
           <span class="m" id="sp" style="opacity:0.6">PER MONTH · NO JOINING FEE</span>
           <ul>
-            <li>Full floor access · Matrix Pro &amp; Free Weights</li>
-            <li>Locker, shower &amp; chalk station access</li>
-            <li>1-on-1 floor orientation with a coach</li>
+            <li>Full Matrix strength floor &amp; free weights</li>
+            <li>Steam bath, lockers &amp; shower access</li>
+            <li>1-on-1 orientation &amp; nutrition guidance</li>
           </ul>
-          <button class="bb" id="sj" data-cur="JOIN">JOIN TITAN FITNESS</button>
+          <button class="bb" id="sj" data-cur="JOIN">JOIN TITAN</button>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- 10. TIMETABLE SECTION -->
+  <!-- 10. INTERACTIVE TIMETABLE -->
   <section class="sec" id="timetable" data-l="TIMETABLE">
     <div class="wrap">
       <div class="sh">
         <h2 class="d">THIS WEEK<br>ON THE FLOOR.</h2>
-        <p class="m">TAP ANY CLASS TO INSPECT &amp; BOOK A SPOT</p>
+        <p class="m">SELECT A SESSION TO INSPECT &amp; RESERVE A SPOT</p>
       </div>
       <div class="tt-grid">
+        <!-- Desktop 7x6 Grid -->
         <div class="tw"><div class="tg" id="tg"></div></div>
+        <!-- Mobile Day Tabs + Vertical List -->
+        <div class="tt-mobile">
+          <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Select day"></div>
+          <div class="day-list" id="dayList"></div>
+        </div>
+        <!-- Shared Detail Sidebar -->
         <div class="tp" id="tp"></div>
       </div>
     </div>
@@ -1370,17 +1483,17 @@ dialog input[type="file"] {
     <div class="wrap">
       <div class="cta-inner">
         <h2 class="d">FIRST SESSION<br>ON US.</h2>
-        <button class="cta-btn" data-join="Free First Session Trial" data-cur="CLAIM">CLAIM FREE TRIAL</button>
+        <button class="cta-btn" data-join="Free First Session Trial" data-cur="CLAIM">BOOK A FREE TRIAL</button>
       </div>
     </div>
   </section>
 </main>
 
-<!-- 12. FOOTER WITH PHYSICS PLATES -->
+<!-- 12. FOOTER + PHYSICS PLATES -->
 <footer id="visit" data-l="VISIT">
   <div class="wrap">
     <div class="foot-top">
-      <h2 class="d big-mark">TITAN<br>FITNESS</h2>
+      <h2 class="d big-mark">TITAN</h2>
       <div class="fc m">
         <div>
           <h4>TRAIN</h4>
@@ -1391,14 +1504,14 @@ dialog input[type="file"] {
         </div>
         <div>
           <h4>VISIT</h4>
-          <p>No. 27, 28, PT Rajan Rd, Narimedu, Madurai 625002</p>
-          <p>Open 06:00–22:00 · 7 days</p>
-          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Titan+Fitness+PT+Rajan+Road+Narimedu+Madurai">Directions ↗</a>
+          <p>27, 28 PT Rajan Rd, Narimedu, Madurai, Tamil Nadu 625002</p>
+          <p>Mon–Sat 05:30–21:30<br>Sun 07:00–12:00</p>
+          <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Titan+Fitness+27+28+PT+Rajan+Rd+Narimedu+Madurai+625002">Google Maps ↗</a>
         </div>
         <div>
           <h4>CONTACT</h4>
           <a target="_blank" rel="noopener" href="https://www.instagram.com/titanfitnessmdu/">@titanfitnessmdu ↗</a>
-          <a target="_blank" rel="noopener" href="https://wa.me/919842100000?text=Hi%20Titan%20Fitness%20Madurai!%20I%27d%20like%20to%20book%20a%20trial.">WhatsApp ↗</a>
+          <a target="_blank" rel="noopener" href="https://wa.me/919842100000?text=Hi%20Titan%20Fitness%20Madurai!%20I%27d%20like%20to%20book%20a%20free%20trial.">WhatsApp ↗</a>
           <a href="#plans" data-join="Free Trial Pass">Book Trial</a>
         </div>
       </div>
@@ -1406,19 +1519,19 @@ dialog input[type="file"] {
   </div>
 
   <div class="pile-wrap">
-    <span class="pile-hint m">CLICK OR TAP TO DROP PLATES</span>
+    <span class="pile-hint m">TAP OR CLICK TO DROP PLATES</span>
     <canvas id="pc" aria-label="Interactive falling competition weight plates"></canvas>
   </div>
 
   <div class="wrap">
     <div class="fb m">
-      <span>© 2026 TITAN FITNESS MADURAI</span>
+      <span>© 2026 TITAN FITNESS · NARIMEDU, MADURAI</span>
       <button class="upload-trigger m" id="openUpload">UPLOAD YOUR GYM PHOTOS/VIDEO</button>
     </div>
   </div>
 </footer>
 
-<!-- 13. BOOKING DIALOG MODAL -->
+<!-- 13. BOOKING MODAL -->
 <dialog id="jd">
   <button class="x" aria-label="Close" onclick="jd.close()">×</button>
   <span class="m" style="opacity:0.6">TITAN FITNESS · NARIMEDU</span>
@@ -1428,8 +1541,9 @@ dialog input[type="file"] {
   <label for="jp">Phone Number</label>
   <input id="jp" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel">
   <div class="dr">
-    <a class="bb" id="wa" target="_blank" rel="noopener" href="#">SEND ON WHATSAPP</a>
-    <button class="bb o" id="confirmBtn" type="button">CONFIRM SPOT</button>
+    <a class="bb" id="wa" target="_blank" rel="noopener" href="#">WHATSAPP</a>
+    <a class="bb o" href="tel:+919842100000">CALL</a>
+    <button class="bb o" id="confirmBtn" type="button">CONFIRM</button>
   </div>
   <div class="confirm-msg m" id="confirmMsg">SPOT RESERVED — OUR NARIMEDU DESK WILL CALL YOU SHORTLY.</div>
 </dialog>
@@ -1439,22 +1553,22 @@ dialog input[type="file"] {
   <button class="x" aria-label="Close" onclick="ud.close()">×</button>
   <span class="m" style="opacity:0.6">LIVE PREVIEW TOOL</span>
   <h3 class="d">UPLOAD GYM MEDIA</h3>
-  <p style="margin:0 0 12px;font-size:14px;opacity:0.75">Select your own Titan Fitness photos or reel from your device to preview them live on this page immediately.</p>
+  <p style="margin:0 0 12px;font-size:14px;opacity:0.76">Pick your own Titan Fitness photos or reel from your phone or laptop to preview them live on this site.</p>
   <div class="up-grid">
     <div class="up-row">
       <label for="upHero">Hero Background (Video .mp4 or Photo)</label>
       <input id="upHero" type="file" accept="image/*,video/*">
     </div>
     <div class="up-row">
-      <label for="upProgs">Programme Cards (Select up to 4 Photos)</label>
+      <label for="upProgs">Programme Cards (Up to 4 Photos)</label>
       <input id="upProgs" type="file" accept="image/*" multiple>
     </div>
     <div class="up-row">
-      <label for="upFloor">The Floor Grid (Select up to 6 Photos)</label>
+      <label for="upFloor">The Floor Grid (Up to 6 Photos)</label>
       <input id="upFloor" type="file" accept="image/*" multiple>
     </div>
     <div class="up-row">
-      <label for="upCoaches">Coach Portraits (Select up to 4 Photos)</label>
+      <label for="upCoaches">Coach Portraits (Up to 4 Photos)</label>
       <input id="upCoaches" type="file" accept="image/*" multiple>
     </div>
   </div>
@@ -1483,11 +1597,11 @@ dialog input[type="file"] {
     let t0 = null;
     requestAnimationFrame(function step(t) {
       if (!t0) t0 = t;
-      const k = cl((t - t0) / 1400);
+      const k = cl((t - t0) / 1350);
       const eased = 1 - Math.pow(1 - k, 3);
       $('#ln').textContent = String(Math.round(eased * 100)).padStart(3, '0');
       if (k < 1) requestAnimationFrame(step);
-      else setTimeout(finishLoad, 220);
+      else setTimeout(finishLoad, 200);
     });
   }
 
@@ -1540,22 +1654,33 @@ dialog input[type="file"] {
     });
   }
 
+  /* Mobile / Touch Tap-to-Expand Coach Rows */
+  $$('.cr').forEach(row => {
+    row.addEventListener('click', () => {
+      if (innerWidth <= 860 || !fine) {
+        const wasOpen = row.classList.contains('open');
+        $$('.cr').forEach(r => r.classList.remove('open'));
+        if (!wasOpen) row.classList.add('open');
+      }
+    });
+  });
+
   /* ================= 4. MANIFESTO SCROLL SWEEP ================= */
   const mfSec = $('#manifesto');
   const mfSweeps = $$('#mfList .sweep');
   function updateManifesto() {
     const r = mfSec.getBoundingClientRect();
     const vh = innerHeight;
-    const progress = cl((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+    const progress = cl((vh * 0.85 - r.top) / (r.height + vh * 0.3));
     mfSweeps.forEach((sw, i) => {
-      const start = i * 0.24;
-      const local = cl((progress - start) / 0.42);
+      const start = i * 0.16;
+      const local = cl((progress - start) / 0.34);
       const eased = 1 - Math.pow(1 - local, 3);
       sw.style.transform = `scaleX(${rm ? 1 : eased})`;
     });
   }
 
-  /* ================= 7. HIGH-PRECISION "LOAD THE BAR." CANVAS ================= */
+  /* ================= 7. HIGH-PRECISION "LOAD THE BAR" CANVAS ================= */
   const barSec = $('#bar');
   const barCv = $('#barCanvas');
   const barCtx = barCv.getContext('2d');
@@ -1563,15 +1688,14 @@ dialog input[type="file"] {
   const knEl = $('#kn');
   const barProg = $('#barProg');
 
-  // IPF calibrated competition plate sequence (loaded in pairs: 20kg bar -> 220kg max)
-  // 20 + 2*(25 + 20 + 15 + 10 + 5 + 25) = 220 KG
+  // 20kg bar + pairs: 25, 20, 15, 10, 5, 25 => 220 KG total
   const PLATES = [
-    { w: 25, col: '#d62828', hi: '#ff6b6b', lo: '#7a0f0f', h: 1.00, t: 26, label: '2×25KG RED' },
-    { w: 20, col: '#2147d6', hi: '#6a8cff', lo: '#0e2273', h: 1.00, t: 23, label: '+ 2×20KG BLUE' },
-    { w: 15, col: '#f2c200', hi: '#fff08a', lo: '#967600', h: 0.94, t: 20, label: '+ 2×15KG YELLOW' },
-    { w: 10, col: '#1f9d4a', hi: '#5ce089', lo: '#0e5225', h: 0.88, t: 17, label: '+ 2×10KG GREEN' },
-    { w: 5,  col: '#ece9e1', hi: '#ffffff', lo: '#9e9b93', h: 0.66, t: 13, label: '+ 2×5KG WHITE' },
-    { w: 25, col: '#d62828', hi: '#ff6b6b', lo: '#7a0f0f', h: 1.00, t: 26, label: 'MAX LOAD · 220 KG' }
+    { w: 25, col: '#d62828', hi: '#ff6b6b', lo: '#7a0f0f', h: 1.00, t: 25, label: '+2×25KG RED' },
+    { w: 20, col: '#2147d6', hi: '#6a8cff', lo: '#0e2273', h: 1.00, t: 22, label: '+2×20KG BLUE' },
+    { w: 15, col: '#f2c200', hi: '#fff08a', lo: '#967600', h: 0.94, t: 19, label: '+2×15KG YELLOW' },
+    { w: 10, col: '#1f9d4a', hi: '#5ce089', lo: '#0e5225', h: 0.88, t: 16, label: '+2×10KG GREEN' },
+    { w: 5,  col: '#ece9e1', hi: '#ffffff', lo: '#9e9b93', h: 0.66, t: 12, label: '+2×5KG WHITE' },
+    { w: 25, col: '#d62828', hi: '#ff6b6b', lo: '#7a0f0f', h: 1.00, t: 25, label: '+COLLARS · 220 KG' }
   ];
 
   let barW = 0, barH = 0, barProgress = 0;
@@ -1584,17 +1708,18 @@ dialog input[type="file"] {
     barCtx.setTransform(dp, 0, 0, dp, 0, 0);
     drawBar(barProgress);
   }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resizeBar).observe(barCv);
+  }
 
   function drawPlate3D(ctx, x, y, w, h, p, alpha) {
     ctx.save();
     ctx.globalAlpha = alpha;
-    // Soft drop shadow
     ctx.fillStyle = 'rgba(0,0,0,0.42)';
     ctx.beginPath();
-    ctx.roundRect(x + 3, y - h / 2 + 6, w, h, 4);
+    ctx.roundRect(x + 2, y - h / 2 + 5, w, h, 3);
     ctx.fill();
 
-    // Cylindrical vertical gradient for realistic glossy bumper plate
     const grad = ctx.createLinearGradient(x, y - h / 2, x, y + h / 2);
     grad.addColorStop(0.00, p.lo);
     grad.addColorStop(0.18, p.col);
@@ -1604,10 +1729,9 @@ dialog input[type="file"] {
     grad.addColorStop(1.00, '#090908');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.roundRect(x, y - h / 2, w, h, 4);
+    ctx.roundRect(x, y - h / 2, w, h, 3);
     ctx.fill();
 
-    // Side metallic bevel
     const sideGrad = ctx.createLinearGradient(x, y, x + w, y);
     sideGrad.addColorStop(0, 'rgba(0,0,0,0.35)');
     sideGrad.addColorStop(0.25, 'rgba(255,255,255,0.22)');
@@ -1615,39 +1739,42 @@ dialog input[type="file"] {
     sideGrad.addColorStop(1, 'rgba(0,0,0,0.42)');
     ctx.fillStyle = sideGrad;
     ctx.beginPath();
-    ctx.roundRect(x, y - h / 2, w, h, 4);
+    ctx.roundRect(x, y - h / 2, w, h, 3);
     ctx.fill();
 
-    // Subtle rim border
     ctx.strokeStyle = 'rgba(0,0,0,0.45)';
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1;
     ctx.stroke();
 
-    // Inner ribbed notch line
     ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    ctx.fillRect(x + w * 0.25, y - 3, w * 0.5, 6);
+    ctx.fillRect(x + w * 0.25, y - 2.5, w * 0.5, 5);
     ctx.restore();
   }
 
   function drawBar(p) {
+    if (!barW || !barH) return;
     const ctx = barCtx;
     ctx.clearRect(0, 0, barW, barH);
 
+    const isPortrait = barW < 640;
     const cx = barW * 0.5;
-    const cy = barH * 0.58;
-    const scale = Math.min(barW / 1180, barH / 620, 1.08);
-    const barLen = Math.min(barW * 0.88, 1020 * scale);
+    // Push bar slightly lower on portrait phones so HUD never collides
+    const cy = isPortrait ? barH * 0.64 : barH * 0.58;
+    const barLen = isPortrait ? barW * 0.92 : Math.min(barW * 0.88, 1020);
     const halfLen = barLen / 2;
-    const collarDist = halfLen * 0.44;
-    const maxPlateH = Math.min(230 * scale, barH * 0.38);
-    const floorY = cy + maxPlateH * 0.56;
+    // Slightly narrower center shaft on mobile so sleeves have room for all 6 plates
+    const collarDist = halfLen * (isPortrait ? 0.34 : 0.44);
+    const sleeveSpace = halfLen - collarDist - 10;
+    const totalRawThick = PLATES.reduce((acc, pl) => acc + pl.t + 2.5, 16);
+    const tScale = Math.min(1.05, sleeveSpace / totalRawThick);
+    const maxPlateH = isPortrait
+      ? Math.min(barH * 0.28, 175)
+      : Math.min(barH * 0.38, 225);
+    const floorY = cy + maxPlateH * 0.58;
 
-    // Progress mapped across all 6 plate pairs + collar lock
-    const q = cl((p - 0.04) / 0.86) * PLATES.length;
+    const q = cl((p - 0.04) / 0.84) * PLATES.length;
     let loadedSideKg = 0;
-    PLATES.forEach((pl, i) => {
-      loadedSideKg += pl.w * cl(q - i);
-    });
+    PLATES.forEach((pl, i) => { loadedSideKg += pl.w * cl(q - i); });
     const totalKg = Math.round(20 + 2 * loadedSideKg);
     kgEl.textContent = String(totalKg).padStart(3, '0');
     barProg.style.width = `${Math.round(p * 100)}%`;
@@ -1658,14 +1785,13 @@ dialog input[type="file"] {
       knEl.textContent = PLATES[idx].label;
     }
 
-    // Subtle downward bar whip/flex when weight > 140 KG
-    const whip = cl((totalKg - 140) / 80) * 9 * scale;
+    const whip = cl((totalKg - 140) / 80) * (isPortrait ? 5 : 9);
 
-    // Floor line & studio reflection
+    // Studio floor
     const floorGrad = ctx.createLinearGradient(0, floorY, 0, barH);
     floorGrad.addColorStop(0, 'rgba(255,255,255,0.06)');
     floorGrad.addColorStop(0.25, 'rgba(0,0,0,0.45)');
-    floorGrad.addColorStop(1, 'rgba(13,13,12,0.95)');
+    floorGrad.addColorStop(1, 'rgba(13,13,12,0.96)');
     ctx.fillStyle = floorGrad;
     ctx.fillRect(0, floorY, barW, barH - floorY);
 
@@ -1676,12 +1802,12 @@ dialog input[type="file"] {
     ctx.lineTo(barW, floorY);
     ctx.stroke();
 
-    // Two brushed-steel A-frame floor stands
-    const standDist = collarDist * 0.72;
+    // Two triangular brushed-steel floor stands
+    const standDist = collarDist * 0.68;
     [-1, 1].forEach(dir => {
       const sx = cx + dir * standDist;
-      const topW = 14 * scale;
-      const botW = 64 * scale;
+      const topW = isPortrait ? 9 : 14;
+      const botW = isPortrait ? 38 : 62;
       const stGrad = ctx.createLinearGradient(sx - botW / 2, cy, sx + botW / 2, cy);
       stGrad.addColorStop(0, '#2a2a28');
       stGrad.addColorStop(0.35, '#7a7a76');
@@ -1689,20 +1815,19 @@ dialog input[type="file"] {
       stGrad.addColorStop(1, '#262624');
       ctx.fillStyle = stGrad;
       ctx.beginPath();
-      ctx.moveTo(sx - topW / 2, cy + 5 * scale);
-      ctx.lineTo(sx + topW / 2, cy + 5 * scale);
+      ctx.moveTo(sx - topW / 2, cy + 4);
+      ctx.lineTo(sx + topW / 2, cy + 4);
       ctx.lineTo(sx + botW / 2, floorY);
       ctx.lineTo(sx - botW / 2, floorY);
       ctx.closePath();
       ctx.fill();
 
-      // Stand saddle
       ctx.fillStyle = '#111';
-      ctx.fillRect(sx - 10 * scale, cy + 2 * scale, 20 * scale, 7 * scale);
+      ctx.fillRect(sx - topW * 0.7, cy + 2, topW * 1.4, 6);
     });
 
-    // Olympic Barbell Shaft (with subtle whip curve)
-    const shaftH = Math.max(7, 11 * scale);
+    // Olympic Barbell Shaft
+    const shaftH = isPortrait ? 7 : 10;
     const shaftGrad = ctx.createLinearGradient(0, cy - shaftH / 2, 0, cy + shaftH / 2);
     shaftGrad.addColorStop(0, '#5a5a57');
     shaftGrad.addColorStop(0.35, '#f5f5f2');
@@ -1717,14 +1842,14 @@ dialog input[type="file"] {
     ctx.quadraticCurveTo(cx, cy - whip * 0.35, cx + halfLen, cy + whip);
     ctx.stroke();
 
-    // Knurling texture patches on center shaft
+    // Knurling
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    const knurlW = collarDist * 0.52;
-    ctx.fillRect(cx - collarDist + 24 * scale, cy - shaftH / 2 + 1, knurlW, shaftH - 2);
-    ctx.fillRect(cx + collarDist - 24 * scale - knurlW, cy - shaftH / 2 + 1, knurlW, shaftH - 2);
+    const knurlW = collarDist * 0.48;
+    ctx.fillRect(cx - collarDist + 12, cy - shaftH / 2 + 1, knurlW, shaftH - 2);
+    ctx.fillRect(cx + collarDist - 12 - knurlW, cy - shaftH / 2 + 1, knurlW, shaftH - 2);
 
-    // Outer Chrome Sleeves + Inner Collars
-    const sleeveH = Math.max(11, 18 * scale);
+    // Chrome Sleeves + Inner Collars
+    const sleeveH = isPortrait ? 11 : 17;
     const sleeveGrad = ctx.createLinearGradient(0, cy - sleeveH / 2, 0, cy + sleeveH / 2);
     sleeveGrad.addColorStop(0, '#555552');
     sleeveGrad.addColorStop(0.35, '#ffffff');
@@ -1739,12 +1864,11 @@ dialog input[type="file"] {
 
       ctx.fillStyle = sleeveGrad;
       ctx.beginPath();
-      ctx.roundRect(sleeveStart, cy + whip * 0.45 - sleeveH / 2, sleeveLen, sleeveH, 3);
+      ctx.roundRect(sleeveStart, cy + whip * 0.45 - sleeveH / 2, sleeveLen, sleeveH, 2);
       ctx.fill();
 
-      // Inner shoulder collar
-      const cw = 14 * scale;
-      const ch = 36 * scale;
+      const cw = Math.max(6, 12 * tScale);
+      const ch = isPortrait ? 24 : 34;
       ctx.fillStyle = sleeveGrad;
       ctx.beginPath();
       ctx.roundRect(colX - (dir === 1 ? cw : 0), cy - ch / 2, cw, ch, 2);
@@ -1754,43 +1878,37 @@ dialog input[type="file"] {
       ctx.stroke();
     });
 
-    // Draw Plates gliding onto BOTH sleeves simultaneously
-    let offset = 4 * scale;
+    // Plates sliding inward onto both sleeves
+    let offset = 3 * tScale;
     PLATES.forEach((pl, i) => {
       const raw = cl(q - i);
-      const pw = pl.t * scale;
+      const pw = Math.max(6, pl.t * tScale);
       const ph = pl.h * maxPlateH;
       if (raw > 0.001) {
-        // Ease-out with subtle snap/settle
         const eased = 1 - Math.pow(1 - raw, 3);
-        const slide = (1 - eased) * (120 * scale);
+        const slide = (1 - eased) * (isPortrait ? 55 : 115);
         const alpha = cl(raw * 3.5);
         const yPos = cy + whip * (0.45 + (i / PLATES.length) * 0.45);
 
-        // Right sleeve
-        const rx = cx + collarDist + offset + slide;
-        drawPlate3D(ctx, rx, yPos, pw, ph, pl, alpha);
-
-        // Left sleeve (mirrored)
-        const lx = cx - collarDist - offset - pw - slide;
-        drawPlate3D(ctx, lx, yPos, pw, ph, pl, alpha);
+        drawPlate3D(ctx, cx + collarDist + offset + slide, yPos, pw, ph, pl, alpha);
+        drawPlate3D(ctx, cx - collarDist - offset - pw - slide, yPos, pw, ph, pl, alpha);
       }
-      offset += pw + 2.5 * scale;
+      offset += pw + 2 * tScale;
     });
 
-    // Final chrome collar lock when near 100%
+    // Silver competition collars at end
     const lockT = cl((p - 0.88) / 0.08);
     if (lockT > 0.01) {
-      const lw = 12 * scale;
-      const lh = 28 * scale;
-      const slide = (1 - lockT) * 50 * scale;
+      const lw = Math.max(6, 10 * tScale);
+      const lh = isPortrait ? 20 : 28;
+      const slide = (1 - lockT) * (isPortrait ? 28 : 48);
       [-1, 1].forEach(dir => {
         const lx = dir === 1
           ? cx + collarDist + offset + slide
           : cx - collarDist - offset - lw - slide;
         ctx.save();
         ctx.globalAlpha = lockT;
-        ctx.fillStyle = '#3a5bff';
+        ctx.fillStyle = '#d4d4d0';
         ctx.beginPath();
         ctx.roundRect(lx, cy + whip * 0.9 - lh / 2, lw, lh, 2);
         ctx.fill();
@@ -1807,7 +1925,7 @@ dialog input[type="file"] {
     rafTick = requestAnimationFrame(() => {
       rafTick = 0;
       if (!rm && scrollY < innerHeight * 1.25) {
-        heroMedia.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0) scale(${1.04 + scrollY * 0.00008})`;
+        heroMedia.style.transform = `translate3d(0, ${scrollY * 0.12}px, 0) scale(${1.04 + scrollY * 0.00008})`;
       }
       updateManifesto();
       const r = barSec.getBoundingClientRect();
@@ -1818,14 +1936,14 @@ dialog input[type="file"] {
     });
   }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { resizeBar(); onScroll(); });
+  addEventListener('resize', onScroll);
 
-  /* ================= 9. PLANS ================= */
+  /* ================= 9. PLANS CALCULATOR ================= */
   const PLANS = [
-    ['Day Pass', 399, 0, 'per day', 'Single session · Full floor access'],
-    ['Monthly', 2000, 3500, 'per month', 'Floor + Matrix Pro + Orientation'],
-    ['Quarterly', 5400, 3500, 'per 3 months', 'Save ₹600 · Diet guidance included'],
-    ['Annual "Lifer"', 18000, 3500, 'per year', 'Best value · 12 months full access']
+    ['Day Pass', 300, 0, 'per day', 'Single session · Full Matrix floor access'],
+    ['Monthly', 1800, 3500, 'per month', 'Matrix floor + Steam & Lockers'],
+    ['Quarterly', 4800, 3500, 'per 3 months', 'Save ₹600 · Nutrition guidance included'],
+    ['Annual "Titan"', 14999, 3500, 'per year', 'Best value · 12 months full access']
   ];
   let selPlan = 1;
   let ptAddon = false;
@@ -1841,7 +1959,7 @@ dialog input[type="file"] {
     <label class="ad" data-cur="ADD">
       <input type="checkbox" id="ptAd">
       <span class="bx"></span>
-      <span><b class="d" style="font-size:20px">+ PERSONAL TRAINING ADD-ON</b><small>Dedicated 1-on-1 coach · Custom form &amp; diet tracking</small></span>
+      <span><b class="d" style="font-size:19px">+ PERSONAL COACHING ADD-ON</b><small>Dedicated 1-on-1 coach · Form &amp; macro tracking</small></span>
       <em>+₹3,500<small>per month</small></em>
     </label>
   `;
@@ -1850,9 +1968,9 @@ dialog input[type="file"] {
     const p = PLANS[selPlan];
     const extra = ptAddon && p[2] ? p[2] : 0;
     const total = p[1] + extra;
-    $('#sn').textContent = p[0].toUpperCase() + (extra ? ' + PT' : '');
+    $('#sn').textContent = p[0].toUpperCase() + (extra ? ' + COACHING' : '');
     $('#st').textContent = '₹' + total.toLocaleString('en-IN');
-    $('#sp').textContent = p[3].toUpperCase() + (extra ? ' · INCLUDES 1-ON-1 PT' : ' · NO JOINING FEE');
+    $('#sp').textContent = p[3].toUpperCase() + (extra ? ' · INCLUDES 1-ON-1 COACHING' : ' · NO JOINING FEE');
     $('#sj').dataset.ctx = `${$('#sn').textContent} (${$('#st').textContent})`;
   }
   $('#pl').addEventListener('change', e => {
@@ -1863,27 +1981,41 @@ dialog input[type="file"] {
   $('#sj').onclick = () => openJoin($('#sj').dataset.ctx);
   updateSummary();
 
-  /* ================= 10. TIMETABLE ================= */
+  /* ================= 10. INTERACTIVE TIMETABLE (DESKTOP + MOBILE TABS) ================= */
   const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
-  const SLOTS = ['06:00', '07:30', '12:30', '18:00', '19:30'];
+  const SLOTS = ['05:30', '07:00', '09:00', '17:00', '18:30', '20:00'];
   const CLASSES = [
-    ['Barbell Club', 'Arjun', 'Squat, bench, and deadlift technique with calibrated plates on the platforms.'],
-    ['Matrix Hypertrophy', 'Karthik', 'Structured cable and plate-loaded hypertrophy block for upper/lower split.'],
-    ['Women’s Strength', 'Priya', 'Focused strength & mobility coaching in a supportive, zero-ego environment.'],
-    ['Metabolic Burn', 'Vikram', 'High-output conditioning intervals, sled pushes, and stamina work.'],
-    ['Open Platform', 'Floor Team', 'Free-weight platform access with a Titan coach available for spots.']
+    ['Barbell Club', 'Head Strength Coach', 'Squat, bench, and deadlift mechanics with calibrated plates on the platforms.'],
+    ['Hypertrophy', 'Hypertrophy Coach', 'Matrix plate-loaded and cable hypertrophy blocks for dense muscle growth.'],
+    ['Strength Basics', 'Mobility & Rehab Guide', 'Foundational barbell and machine form work. Ideal for beginners.'],
+    ['Conditioning', 'Conditioning Coach', 'High-output intervals, sled pushes, and metabolic conditioning.'],
+    ['Mobility', 'Mobility & Rehab Guide', 'Deep joint prep, thoracic mobility, and recovery before the steam bath.']
   ];
 
+  // Build structured schedule data
+  const SCHEDULE = [];
+  SLOTS.forEach((time, s) => {
+    DAYS.forEach((day, d) => {
+      // Sunday only has morning slots (07:00, 09:00)
+      if (d === 6 && (s === 0 || s >= 3)) return;
+      if ((d * 3 + s * 2) % 7 < 5) {
+        const ci = (d + s * 2) % CLASSES.length;
+        const spots = ((d * 5 + s * 3) % 9) + 2;
+        SCHEDULE.push({ id: `${d}-${s}`, d, day, s, time, ci, spots });
+      }
+    });
+  });
+
+  // Render Desktop 7x6 Grid
   let th = '<i></i>' + DAYS.map(d => `<b>${d}</b>`).join('');
   SLOTS.forEach((time, s) => {
     th += `<b>${time}</b>`;
     DAYS.forEach((day, d) => {
-      if ((d * 3 + s * 2) % 7 < 5) {
-        const ci = (d + s * 2) % CLASSES.length;
-        const spots = ((d * 5 + s * 3) % 9) + 2;
-        th += `<button class="tile${spots <= 3 ? ' lo' : ''}" data-c="${ci}" data-w="${day} ${time}" data-s="${spots}" data-cur="BOOK" aria-pressed="false">
-          <strong>${CLASSES[ci][0]}</strong>
-          <span>${spots} SPOTS</span>
+      const item = SCHEDULE.find(x => x.d === d && x.s === s);
+      if (item) {
+        th += `<button class="tile${item.spots <= 3 ? ' lo' : ''}" data-id="${item.id}" data-cur="BOOK" aria-pressed="false">
+          <strong>${CLASSES[item.ci][0]}</strong>
+          <span>${item.spots} SPOTS</span>
         </button>`;
       } else {
         th += '<i></i>';
@@ -1892,23 +2024,61 @@ dialog input[type="file"] {
   });
   $('#tg').innerHTML = th;
 
-  function selectTile(btn) {
-    $$('.tile').forEach(x => x.setAttribute('aria-pressed', x === btn));
-    const c = CLASSES[+btn.dataset.c];
+  // Render Mobile Day Tabs
+  let activeDay = 0;
+  let activeItemId = SCHEDULE[0].id;
+  $('#dayTabs').innerHTML = DAYS.map((d, i) => `
+    <button class="day-tab" role="tab" data-day="${i}" aria-selected="${i === 0}">${d}</button>
+  `).join('');
+
+  function renderMobileDay(dayIdx) {
+    activeDay = dayIdx;
+    $$('.day-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.day === dayIdx));
+    const items = SCHEDULE.filter(x => x.d === dayIdx);
+    $('#dayList').innerHTML = items.map(item => `
+      <button class="m-tile${item.spots <= 3 ? ' lo' : ''}" data-id="${item.id}" aria-pressed="${item.id === activeItemId}">
+        <span class="m-tile-left">
+          <span class="m m-time">${item.time}</span>
+          <strong>${CLASSES[item.ci][0]}</strong>
+        </span>
+        <span class="m m-spots">${item.spots} SPOTS</span>
+      </button>
+    `).join('');
+  }
+
+  function selectSession(id) {
+    const item = SCHEDULE.find(x => x.id === id) || SCHEDULE[0];
+    activeItemId = item.id;
+    $$('.tile, .m-tile').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === item.id));
+    const c = CLASSES[item.ci];
     $('#tp').innerHTML = `
-      <span class="m" style="opacity:0.65">${btn.dataset.w} · ${btn.dataset.s} SPOTS LEFT</span>
+      <span class="m" style="opacity:0.65">${item.day} ${item.time} · ${item.spots} SPOTS LEFT</span>
       <h3 class="d">${c[0]}</h3>
       <div class="tp-coach m">COACH: <b>${c[1]}</b></div>
       <p>${c[2]}</p>
-      <button class="bb" data-cur="BOOK">BOOK THIS SPOT</button>
+      <button class="bb" data-cur="BOOK">RESERVE SPOT</button>
     `;
-    $('#tp .bb').onclick = () => openJoin(`${c[0]} (${btn.dataset.w})`);
+    $('#tp .bb').onclick = () => openJoin(`${c[0]} (${item.day} ${item.time})`);
   }
+
   $('#tg').addEventListener('click', e => {
     const btn = e.target.closest('.tile');
-    if (btn) selectTile(btn);
+    if (btn) selectSession(btn.dataset.id);
   });
-  selectTile($('.tile'));
+  $('#dayTabs').addEventListener('click', e => {
+    const tab = e.target.closest('.day-tab');
+    if (!tab) return;
+    const d = +tab.dataset.day;
+    renderMobileDay(d);
+    const first = SCHEDULE.find(x => x.d === d);
+    if (first) selectSession(first.id);
+  });
+  $('#dayList').addEventListener('click', e => {
+    const btn = e.target.closest('.m-tile');
+    if (btn) selectSession(btn.dataset.id);
+  });
+  renderMobileDay(0);
+  selectSession(SCHEDULE[0].id);
 
   /* ================= 12. FOOTER PHYSICS PLATES ================= */
   const pc = $('#pc');
@@ -1934,14 +2104,14 @@ dialog input[type="file"] {
       x.setTransform(dp, 0, 0, dp, 0, 0);
     }
     sizePile();
-    addEventListener('resize', sizePile);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sizePile).observe(pc);
 
-    const baseR = Math.max(26, Math.min(50, w / 18));
-    const count = Math.round((w / baseR) * 1.45);
+    const baseR = Math.max(24, Math.min(48, w / 16));
+    const count = Math.round((w / baseR) * 1.4);
     for (let i = 0; i < count; i++) {
       const sp = PLATE_SPECS[i % PLATE_SPECS.length];
       bodies.push({
-        x: baseR + Math.random() * (w - 2 * baseR),
+        x: baseR + Math.random() * Math.max(10, w - 2 * baseR),
         y: -baseR * (1.2 + i * 0.85),
         vx: (Math.random() - 0.5) * 3,
         vy: 0,
@@ -1955,10 +2125,10 @@ dialog input[type="file"] {
     pc.addEventListener('click', e => {
       const rect = pc.getBoundingClientRect();
       const sp = PLATE_SPECS[Math.floor(Math.random() * PLATE_SPECS.length)];
-      if (bodies.length > 48) bodies.shift();
+      if (bodies.length > 44) bodies.shift();
       bodies.push({
         x: e.clientX - rect.left,
-        y: Math.max(20, e.clientY - rect.top - 40),
+        y: Math.max(20, e.clientY - rect.top - 36),
         vx: (Math.random() - 0.5) * 6,
         vy: -3,
         a: Math.random() * Math.PI * 2,
@@ -2018,7 +2188,6 @@ dialog input[type="file"] {
         x.translate(b.x, b.y);
         x.rotate(b.a);
 
-        // Outer plate body
         x.beginPath();
         x.arc(0, 0, b.r, 0, Math.PI * 2);
         x.fillStyle = b.sp.c;
@@ -2027,26 +2196,22 @@ dialog input[type="file"] {
         x.strokeStyle = 'rgba(0,0,0,0.35)';
         x.stroke();
 
-        // Recessed inner ring
         x.beginPath();
         x.arc(0, 0, b.r * 0.72, 0, Math.PI * 2);
         x.lineWidth = 2;
         x.strokeStyle = 'rgba(0,0,0,0.22)';
         x.stroke();
 
-        // Steel center hub
         x.beginPath();
         x.arc(0, 0, b.r * 0.30, 0, Math.PI * 2);
         x.fillStyle = '#9e9e9a';
         x.fill();
 
-        // Center hole
         x.beginPath();
         x.arc(0, 0, b.r * 0.14, 0, Math.PI * 2);
         x.fillStyle = '#0d0d0c';
         x.fill();
 
-        // Hub bolts
         x.fillStyle = '#333';
         for (let k = 0; k < 4; k++) {
           const ang = (k * Math.PI) / 2;
@@ -2055,7 +2220,6 @@ dialog input[type="file"] {
           x.fill();
         }
 
-        // Bold KG label
         x.fillStyle = b.sp.t;
         x.font = `900 ${Math.round(b.r * 0.3)}px Archivo, sans-serif`;
         x.textAlign = 'center';
@@ -2104,9 +2268,7 @@ dialog input[type="file"] {
     openJoin(el.dataset.join);
   }));
   $('#jn').oninput = $('#jp').oninput = updateWA;
-  $('#confirmBtn').onclick = () => {
-    $('#confirmMsg').classList.add('show');
-  };
+  $('#confirmBtn').onclick = () => { $('#confirmMsg').classList.add('show'); };
   jd.addEventListener('click', e => { if (e.target === jd) jd.close(); });
 
   /* ================= LOCAL MEDIA UPLOADER ================= */
